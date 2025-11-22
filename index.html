@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ájurvedská terapeutka Praha - Holistická péče o tělo i duši. Objevte sílu ájurvédy pro váš zdravý a vyvážený život.">
+    <title>Ájurvedská Terapeutka Praha | Holistická Péče & Wellness</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-cream: #F9F5F0;
+            --color-sage: #8B9D77;
+            --color-sage-dark: #6B7D5A;
+            --color-terracotta: #C4775A;
+            --color-terracotta-dark: #A65D42;
+            --color-gold: #D4A855;
+            --color-earth: #5C4A3D;
+            --color-earth-light: #7A6455;
+            --color-sand: #E8DFD4;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Nunito Sans', 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-cream);
+            color: var(--color-earth);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 1000;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        a {
+            color: var(--color-terracotta);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--color-terracotta-dark);
+        }
+
+        .dofollow-link {
+            color: var(--color-sage-dark);
+            font-weight: 500;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dofollow-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-sage), var(--color-gold));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .dofollow-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .dofollow-link:hover {
+            color: var(--color-sage);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(249, 245, 240, 0.98), rgba(249, 245, 240, 0));
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-earth);
+            letter-spacing: 0.02em;
+        }
+
+        .logo span {
+            color: var(--color-sage);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-earth-light);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-shape {
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 70%;
+            height: 140%;
+            background: linear-gradient(135deg, var(--color-sand) 0%, rgba(139, 157, 119, 0.15) 100%);
+            border-radius: 0 0 0 50%;
+            z-index: -1;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .hero-content {
+            max-width: 650px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, var(--color-sage), var(--color-sage-dark));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            font-weight: 500;
+            line-height: 1.15;
+            color: var(--color-earth);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--color-terracotta);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--color-earth-light);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--color-terracotta);
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(196, 119, 90, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-terracotta-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(196, 119, 90, 0.4);
+            color: white;
+        }
+
+        .btn-primary svg {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Decorative elements */
+        .leaf-decoration {
+            position: absolute;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .leaf-1 {
+            top: 20%;
+            left: 5%;
+            width: 150px;
+            animation: sway 6s ease-in-out infinite;
+        }
+
+        .leaf-2 {
+            bottom: 10%;
+            right: 15%;
+            width: 100px;
+            animation: sway 5s ease-in-out infinite reverse;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Section styles */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--color-sage);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            font-weight: 500;
+            color: var(--color-earth);
+            line-height: 1.2;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-sand) 100%);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-main {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%);
+            border-radius: 200px 200px 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-main::before {
+            content: '☘';
+            font-size: 8rem;
+            opacity: 0.3;
+            color: white;
+        }
+
+        .about-image-accent {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: var(--color-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(212, 168, 85, 0.3);
+        }
+
+        .about-image-accent span {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: white;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .about-content h3 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: var(--color-earth);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--color-earth-light);
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(92, 74, 61, 0.05);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-sage), var(--color-sage-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .feature-item span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-earth);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--color-cream);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(92, 74, 61, 0.05);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-sage), var(--color-gold), var(--color-terracotta));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(92, 74, 61, 0.12);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--color-sand), var(--color-cream));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-earth);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--color-earth-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-price {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--color-sand);
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--color-sage-dark);
+            font-size: 0.9rem;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: linear-gradient(135deg, var(--color-earth) 0%, var(--color-earth-light) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefits::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .benefits .section-header {
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefits .section-tag {
+            color: var(--color-gold);
+        }
+
+        .benefits .section-title {
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .benefit-number {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--color-gold);
+            opacity: 0.5;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-item h4 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .benefit-item p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        /* Testimonial Section */
+        .testimonial {
+            background: var(--color-sand);
+            text-align: center;
+        }
+
+        .testimonial-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: var(--color-sage);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-style: italic;
+            color: var(--color-earth);
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-terracotta), var(--color-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+        }
+
+        .author-info {
+            text-align: left;
+        }
+
+        .author-info strong {
+            display: block;
+            color: var(--color-earth);
+            font-size: 1.1rem;
+        }
+
+        .author-info span {
+            color: var(--color-earth-light);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--color-cream);
+            text-align: center;
+        }
+
+        .cta-box {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem;
+            background: linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .cta-box::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 500;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--color-sage-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.03em;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-cream);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: var(--color-sage-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-earth);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand h3 span {
+            color: var(--color-sage);
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-gold);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom a {
+            color: var(--color-sage);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .about-image-main {
+                height: 400px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+
+            .hero-bg-shape {
+                width: 100%;
+                right: -30%;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .cta-box {
+                padding: 3rem 2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Vědomé<span>Doteky</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">O Ájurvédě</a></li>
+            <li><a href="#services">Služby</a></li>
+            <li><a href="#benefits">Přínosy</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-shape"></div>
+        
+        <svg class="leaf-decoration leaf-1" viewBox="0 0 100 100">
+            <path d="M50 10 Q80 30 70 60 Q60 80 50 90 Q40 80 30 60 Q20 30 50 10" fill="currentColor"/>
+        </svg>
+        
+        <div class="hero-content">
+            <span class="hero-badge">Holistická péče v Praze</span>
+            <h1>Objevte cestu k <em>rovnováze</em> těla i mysli</h1>
+            <p>Vítejte u <a href="https://vedomedoteky.cz/" class="dofollow-link" rel="dofollow">ájurvedské terapeutky Praha</a>. Nabízím autentickou ájurvédskou péči, která vám pomůže najít harmonii a vitalitu přirozenou cestou.</p>
+            <a href="https://vedomedoteky.cz/" class="btn-primary" rel="dofollow">
+                Objednat konzultaci
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <div class="about-image-main"></div>
+                <div class="about-image-accent">
+                    <span>5000+ let<br>tradice</span>
+                </div>
+            </div>
+            <div class="about-content fade-in">
+                <span class="section-tag">Starobylá moudrost pro moderní život</span>
+                <h3>Co je Ájurvéda a jak vám může pomoci?</h3>
+                <p>Ájurvéda je nejstarší holistický léčebný systém na světě, který vznikl před více než 5000 lety v Indii. Její název pochází ze sanskrtu a znamená „věda o životě".</p>
+                <p>Jako <a href="https://vedomedoteky.cz/" class="dofollow-link" rel="dofollow">ájurvedská terapeutka Praha</a> vám pomohu pochopit vaši jedinečnou konstituci (prakrti) a navrhnout individuální plán pro dosažení optimálního zdraví a rovnováhy.</p>
+                <p>Ájurvéda se nezaměřuje pouze na léčbu symptomů, ale hledá kořenovou příčinu nerovnováhy a pracuje s tělem jako celkem – fyzickým, mentálním i duchovním.</p>
+                
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌿</div>
+                        <span>Přírodní terapie</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🧘</div>
+                        <span>Individuální přístup</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💆</div>
+                        <span>Holistická péče</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✨</div>
+                        <span>Prevence nemocí</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header fade-in">
+            <span class="section-tag">Nabídka služeb</span>
+            <h2 class="section-title">Ájurvédské terapie a konzultace</h2>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">🔮</div>
+                <h4>Ájurvédská konzultace</h4>
+                <p>Komplexní analýza vaší konstituce, aktuálního stavu zdraví a životního stylu. Jako <a href="https://vedomedoteky.cz/" class="dofollow-link" rel="dofollow">ájurvedská terapeutka Praha</a> vám připravím osobní plán pro obnovu rovnováhy.</p>
+                <span class="service-price">od 1 500 Kč</span>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">💆</div>
+                <h4>Abhyanga masáž</h4>
+                <p>Tradiční celotělová olejová masáž, která harmonizuje tělo i mysl, podporuje detoxikaci a hlubokou relaxaci. Používám kvalitní bylinné oleje.</p>
+                <span class="service-price">od 1 800 Kč</span>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">🌺</div>
+                <h4>Shirodhara</h4>
+                <p>Unikátní terapie s teplým olejem proudícím na čelo. Ideální pro zklidnění mysli, zmírnění stresu a podporu kvalitního spánku.</p>
+                <span class="service-price">od 2 200 Kč</span>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">🍵</div>
+                <h4>Nutriční poradenství</h4>
+                <p>Individuální stravovací plán podle vaší konstituce. Naučím vás, které potraviny vám prospívají a jak správně kombinovat jídla.</p>
+                <span class="service-price">od 1 200 Kč</span>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">🌸</div>
+                <h4>Panchakarma programy</h4>
+                <p>Hloubkové očistné programy pro komplexní detoxikaci těla. <a href="https://vedomedoteky.cz/" class="dofollow-link" rel="dofollow">Ájurvedská terapeutka Praha</a> vás provede celým procesem.</p>
+                <span class="service-price">individuální</span>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">🧘‍♀️</div>
+                <h4>Jógová terapie</h4>
+                <p>Sestavím vám individuální jógovou praxi podle vaší konstituce a zdravotního stavu pro podporu léčebného procesu.</p>
+                <span class="service-price">od 1 000 Kč</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="section-header fade-in">
+            <span class="section-tag">Proč zvolit ájurvédu</span>
+            <h2 class="section-title">Přínosy ájurvédské péče</h2>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item fade-in">
+                <div class="benefit-number">01</div>
+                <h4>Více energie</h4>
+                <p>Správná strava a životní styl podle vaší konstituce vám dodají vitalitu a energii na celý den.</p>
+            </div>
+            
+            <div class="benefit-item fade-in">
+                <div class="benefit-number">02</div>
+                <h4>Lepší trávení</h4>
+                <p>Ájurvéda klade velký důraz na zdravé trávení – základ celkového zdraví a dobré nálady.</p>
+            </div>
+            
+            <div class="benefit-item fade-in">
+                <div class="benefit-number">03</div>
+                <h4>Snížení stresu</h4>
+                <p>Masáže, meditace a bylinné přípravky pomohou zklidnit mysl a obnovit vnitřní klid.</p>
+            </div>
+            
+            <div class="benefit-item fade-in">
+                <div class="benefit-number">04</div>
+                <h4>Kvalitní spánek</h4>
+                <p>Pravidelné rituály a správné načasování aktivit podporují přirozený spánkový cyklus.</p>
+            </div>
+            
+            <div class="benefit-item fade-in">
+                <div class="benefit-number">05</div>
+                <h4>Prevence nemocí</h4>
+                <p>Vybalancované dóši znamenají silnou imunitu a přirozenou odolnost vůči nemocem.</p>
+            </div>
+            
+            <div class="benefit-item fade-in">
+                <div class="benefit-number">06</div>
+                <h4>Duševní rovnováha</h4>
+                <p>Ájurvéda pracuje s tělem i myslí jako celkem pro dosažení harmonie na všech úrovních.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial">
+        <div class="testimonial-content fade-in">
+            <div class="quote-icon">"</div>
+            <blockquote>
+                Návštěva u <a href="https://vedomedoteky.cz/" class="dofollow-link" rel="dofollow">ájurvedské terapeutky Praha</a> změnila můj pohled na zdraví. Konečně rozumím svému tělu a vím, jak o něj pečovat. Cítím se plná energie a radosti ze života.
+            </blockquote>
+            <div class="testimonial-author">
+                <div class="author-avatar">M</div>
+                <div class="author-info">
+                    <strong>Markéta K.</strong>
+                    <span>Klientka od roku 2023</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="cta-box fade-in">
+            <h2>Začněte svou cestu k rovnováze ještě dnes</h2>
+            <p>Jako vaše <a href="https://vedomedoteky.cz/" style="color: white; text-decoration: underline;" rel="dofollow">ájurvedská terapeutka Praha</a> vám pomohu objevit sílu starobylé moudrosti pro váš moderní život.</p>
+            <a href="https://vedomedoteky.cz/" class="btn-secondary" rel="dofollow">
+                Rezervovat konzultaci
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Vědomé<span>Doteky</span></h3>
+                <p>Autentická ájurvédská péče v srdci Prahy. Pomáhám lidem najít cestu k rovnováze, zdraví a vnitřnímu klidu prostřednictvím starobylé moudrosti ájurvédy.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Služby</h4>
+                <ul>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">Konzultace</a></li>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">Masáže</a></li>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">Shirodhara</a></li>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">Detox programy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Informace</h4>
+                <ul>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">O mně</a></li>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">Blog</a></li>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">Ceník</a></li>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <ul>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">Praha, Česká republika</a></li>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">info@vedomedoteky.cz</a></li>
+                    <li><a href="https://vedomedoteky.cz/" rel="dofollow">Objednat se</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 <a href="https://vedomedoteky.cz/" rel="dofollow">Ájurvedská terapeutka Praha</a> – Vědomé Doteky. Všechna práva vyhrazena.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
